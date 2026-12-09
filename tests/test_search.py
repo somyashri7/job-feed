@@ -30,3 +30,14 @@ def test_fresher_only_false_returns_more_and_input_is_untouched():
 
 def test_no_match_returns_empty_list():
     assert search(JOBS, city="Atlantis") == []
+
+
+    
+
+def test_endpoint():
+    from app import create_app
+    c = create_app(JOBS).test_client()
+    r = c.get("/jobs?city=Pune&q=analyst")
+    assert r.status_code == 200
+    assert r.get_json() == search(JOBS, city="Pune", role_contains="analyst")
+    assert c.get("/health").get_json() == {"status": "ok"}
