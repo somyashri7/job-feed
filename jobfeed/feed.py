@@ -1,5 +1,7 @@
 """Tiny job feed for freshers. Read data/jobs.json, clean it, and filter it."""
 import json, re
+from urllib.parse import urlsplit
+
 
 CITY_ALIASES = {"bangalore": "Bengaluru", "gurgaon": "Gurugram", "delhi": "New Delhi", "navi mumbai": "Mumbai"}
 
@@ -24,14 +26,21 @@ def is_fresher(job):
     y = min_years(job["experience"])
     return y is not None and y <= 1
 
+def clean_url(url):
+    """Drop ?utm_source=... and #fragments plus a trailing slash, so the same link compares equal."""
+    u = urlsplit(url.strip())
+    return (u.netloc + u.path).lower().rstrip("/")
+
+
 def dedupe(jobs):
-    """Remove the same post listed twice (same company + title + city)."""
+    """Remove the same post listed twice: same company + title + city + link (ignoring case and tracking params)."""
     seen, out = set(), []
     for j in jobs:
-     k = (j["company"].lower().strip(),
+        k = (j["company"].lower().strip(),
              j["title"].lower().strip(),
-                normalize_city(j["city"]).lower())
-     if k not in seen:
+             normalize_city(j["city"]).lower(),
+             clean_url(j["url"]))
+        if k not in seen:
             seen.add(k)
             out.append(j)
     return out
