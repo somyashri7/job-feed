@@ -10,6 +10,11 @@ def create_app(jobs=None):
     app = Flask(__name__)
     all_jobs = jobs if jobs is not None else load(str(DATA))
 
+    @app.get("/")
+    def index():
+        return jsonify(message="Job feed API. Try /jobs?city=Pune&q=analyst",
+                       endpoints=["/jobs", "/health"])
+
     @app.get("/jobs")
     def jobs_endpoint():
         fresher_only = request.args.get("fresher_only", "true").lower() not in ("false", "0", "no")

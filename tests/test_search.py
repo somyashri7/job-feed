@@ -41,3 +41,10 @@ def test_endpoint():
     assert r.status_code == 200
     assert r.get_json() == search(JOBS, city="Pune", role_contains="analyst")
     assert c.get("/health").get_json() == {"status": "ok"}
+
+    
+
+def test_home_route():
+    from app import create_app
+    r = create_app(JOBS).test_client().get("/")
+    assert r.status_code == 200
