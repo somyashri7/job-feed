@@ -7,3 +7,5 @@ A small Python job feed for freshers, built for the Pehla Kadam hiring task. It 
 - app.py: Flask API, GET /jobs?city=Pune&q=analyst
 - tests/: the original tests (unchanged) and my own tests for search and the API
 - NOTES.md: what broke, what I changed, what I threw away, and what I could not do
+Live API: https://job-feed-sn59.onrender.com
+Example: https://job-feed-sn59.onrender.com/jobs?city=Pune&q=analyst
